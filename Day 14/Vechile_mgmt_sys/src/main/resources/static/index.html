@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MotorDesk | Vehicle inventory</title>
+  <style>
+    :root{--bg:#080d12;--panel:#111a22;--panel-2:#151f28;--line:#26343e;--ink:#ecf4f5;--muted:#91a2ad;--accent:#c5ff3f;--accent-2:#55f2c2;--danger:#ff6478;--glow:0 0 28px color-mix(in srgb,var(--accent) 18%,transparent);--shadow:0 18px 55px rgba(0,0,0,.36)}
+    body[data-theme="electric"]{--accent:#58d8ff;--accent-2:#8794ff;--danger:#ff718a}
+    body[data-theme="vapor"]{--accent:#ff63d8;--accent-2:#9f7bff;--danger:#ff718a}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 78% -10%,color-mix(in srgb,var(--accent-2) 17%,transparent),transparent 36%),radial-gradient(ellipse at 15% 0%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 32%),var(--bg);color:var(--ink);font:14px/1.5 Inter,"Segoe UI",Arial,sans-serif;transition:background .3s,color .3s}
+    button,input,select{font:inherit}
+    button{cursor:pointer}
+    .shell{min-height:100vh;display:grid;grid-template-columns:248px minmax(0,1fr)}
+    aside{background:linear-gradient(180deg,#101a21,#0a1117);border-right:1px solid var(--line);color:#dfe9e3;padding:25px 17px;display:flex;flex-direction:column;min-height:100vh}
+    .brand{display:flex;align-items:center;gap:11px;padding:0 10px 38px}
+    .brand-mark{height:40px;width:40px;border-radius:13px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#09100e;display:grid;place-items:center;font-weight:950;font-size:19px;box-shadow:0 0 22px color-mix(in srgb,var(--accent) 28%,transparent)}
+    .brand-name{font-weight:850;letter-spacing:.4px;font-size:15px}
+    .brand-name small{display:block;font-size:9px;letter-spacing:1.8px;color:#83969f;font-weight:700;margin-top:2px}
+    .nav-label{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:#71858f;padding:0 12px 10px}
+    .nav-link{display:flex;align-items:center;gap:12px;color:#9aabb2;text-decoration:none;padding:11px 12px;border-radius:10px;margin:3px 0;border:1px solid transparent;transition:.18s}
+    .nav-link:hover{color:#fff;background:#17232b}
+    .nav-link.active{background:linear-gradient(100deg,color-mix(in srgb,var(--accent) 15%,#142019),#17232a);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 25%,transparent);box-shadow:inset 3px 0 var(--accent)}
+    .nav-link .icon{width:18px;text-align:center;font-size:17px}
+    .sidebar-bottom{margin-top:auto}
+    .tip{border:1px solid #2b3c43;background:linear-gradient(145deg,#15232a,#10191f);border-radius:14px;padding:15px;margin:16px 5px;color:#9eafb5;font-size:12px}
+    .tip strong{display:block;color:#edf6f3;font-size:13px;margin-bottom:5px}
+    .user{display:flex;align-items:center;gap:10px;padding:18px 10px 2px;border-top:1px solid var(--line)}
+    .avatar{width:34px;height:34px;border-radius:50%;background:var(--accent);color:#101810;display:grid;place-items:center;font-weight:900}
+    .user span{display:block;color:#edf6f3;font-size:12px;font-weight:700}
+    .user small{color:#83969f;font-size:11px}
+
+    main{padding:30px clamp(20px,4vw,58px) 48px;max-width:1600px;width:100%;margin:0 auto}
+    .topline{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:34px}
+    .crumb strong{color:var(--ink);font-weight:700}
+    .top-actions{display:flex;align-items:center;gap:11px}
+    .theme-select{height:36px;border:1px solid var(--line);background:#101820;color:var(--ink);border-radius:9px;padding:0 10px;outline:none}
+    .icon-button{border:1px solid var(--line);background:#111a22;width:36px;height:36px;border-radius:10px;color:var(--accent);font-size:19px;transition:.2s}
+    .icon-button:hover{border-color:var(--accent);box-shadow:var(--glow);transform:rotate(30deg)}
+    .page-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:26px}
+    .eyebrow{color:var(--accent);font-weight:850;font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-bottom:9px}
+    .page-heading h1{font-size:clamp(28px,3vw,38px);line-height:1.1;letter-spacing:-1.4px;margin:0 0 9px}
+    .page-heading p{color:var(--muted);margin:0}
+    .primary{border:0;border-radius:10px;background:linear-gradient(115deg,var(--accent),color-mix(in srgb,var(--accent) 68%,white));color:#0b120d;padding:11px 17px;font-weight:850;box-shadow:0 0 22px color-mix(in srgb,var(--accent) 22%,transparent);transition:.18s}
+    .primary:hover{filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 0 30px color-mix(in srgb,var(--accent) 36%,transparent)}
+    .primary .plus{font-size:18px;vertical-align:-1px;margin-right:7px}
+
+    .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:23px}
+    .stat{position:relative;overflow:hidden;background:linear-gradient(145deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:15px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;min-height:106px;box-shadow:0 8px 25px #0002}
+    .stat:after{content:"";position:absolute;width:95px;height:95px;border-radius:50%;right:-30px;top:-45px;background:color-mix(in srgb,var(--accent) 9%,transparent);filter:blur(2px)}
+    .stat-label{color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px}
+    .stat-value{font-size:25px;letter-spacing:-.7px;font-weight:850;margin-top:8px}
+    .stat-note{font-size:11px;color:#7e9199;margin-top:3px}
+    .stat-icon{width:42px;height:42px;border-radius:13px;background:color-mix(in srgb,var(--accent) 12%,#152029);border:1px solid color-mix(in srgb,var(--accent) 27%,transparent);display:grid;place-items:center;color:var(--accent);font-size:19px;z-index:1}
+
+    .content-card{background:linear-gradient(145deg,#121c24,#0f171e);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+    .card-head{padding:19px 21px 15px;display:flex;justify-content:space-between;align-items:center}
+    .card-head h2{font-size:16px;margin:0;font-weight:800}
+    .card-head p{color:var(--muted);font-size:12px;margin:4px 0 0}
+    .count-pill{background:color-mix(in srgb,var(--accent) 12%,#111b20);border:1px solid color-mix(in srgb,var(--accent) 26%,transparent);color:var(--accent);padding:6px 10px;border-radius:20px;font-size:11px;font-weight:800}
+    .filters{display:flex;gap:10px;align-items:center;padding:0 21px 17px;flex-wrap:wrap}
+    .searchbox{position:relative;flex:1;min-width:190px}
+    .searchbox span{position:absolute;left:12px;top:8px;color:var(--accent);font-size:17px}
+    .field{height:38px;border:1px solid #2a3942;border-radius:9px;background:#0c141a;color:var(--ink);outline:none;padding:0 11px;width:100%}
+    .field::placeholder{color:#6d7f87}
+    .field:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 14%,transparent)}
+    .searchbox input{padding-left:35px}
+    .filters select{width:142px}
+    .price-filter{display:flex;gap:7px}
+    .price-filter input{width:105px}
+    .quiet-button{height:38px;border:1px solid #2a3942;background:#121d24;color:#b8c6ca;padding:0 12px;border-radius:9px;font-weight:700;transition:.18s}
+    .quiet-button:hover{border-color:var(--accent);color:var(--accent)}
+    .table-wrap{overflow:auto;border-top:1px solid var(--line)}
+    table{width:100%;border-collapse:collapse;min-width:820px}
+    thead th{text-align:left;color:#71858d;font-size:10px;text-transform:uppercase;letter-spacing:1.2px;font-weight:800;background:#101920;padding:13px 14px}
+    thead th:first-child,tbody td:first-child{padding-left:21px}
+    tbody td{padding:15px 14px;border-top:1px solid #202d35;color:#b5c2c6;font-size:12px;white-space:nowrap}
+    tbody tr{transition:background .16s}
+    tbody tr:hover{background:#17232a}
+    .vehicle-cell{display:flex;align-items:center;gap:11px}
+    .vehicle-icon{width:38px;height:38px;background:linear-gradient(145deg,#202e35,#111a20);border:1px solid #2b3c43;border-radius:11px;display:grid;place-items:center;font-size:18px}
+    .vehicle-name{color:#f2f7f6;font-weight:800;font-size:13px}
+    .vehicle-sub{font-size:10px;color:#70838b;margin-top:2px}
+    .tag{display:inline-block;background:#1a272e;border:1px solid #2c3d43;color:#a7b7bb;padding:5px 8px;border-radius:7px;font-size:10px;font-weight:750}
+    .fuel-tag{background:color-mix(in srgb,var(--accent-2) 11%,#101920);border-color:color-mix(in srgb,var(--accent-2) 25%,transparent);color:var(--accent-2)}
+    .price{font-weight:850;color:var(--accent)}
+    .actions{display:flex;gap:6px}
+    .small-btn{border:1px solid #2a3942;background:#111b22;color:#aebdc1;border-radius:7px;padding:6px 9px;font-size:11px;font-weight:700}
+    .small-btn:hover{border-color:var(--accent);color:var(--accent)}
+    .small-btn.delete:hover{border-color:var(--danger);color:var(--danger)}
+    .empty{text-align:center;padding:44px 20px;color:var(--muted)}
+    .empty b{display:block;color:var(--ink);margin-bottom:5px}
+    .loading{padding:32px;text-align:center;color:var(--muted)}
+    .table-foot{padding:13px 21px;border-top:1px solid var(--line);color:#71858d;font-size:11px;display:flex;justify-content:space-between}
+
+    .overlay{position:fixed;inset:0;background:#03070bd9;backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
+    .overlay.open{display:flex}
+    .modal{background:linear-gradient(145deg,#18242c,#10171e);border:1px solid #34454e;border-radius:17px;width:min(520px,100%);box-shadow:0 0 55px #000b,0 0 30px color-mix(in srgb,var(--accent) 10%,transparent);overflow:hidden}
+    .modal-head{padding:21px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start}
+    .modal-head h2{font-size:19px;margin:0 0 4px}
+    .modal-head p{margin:0;color:var(--muted);font-size:12px}
+    .close{border:1px solid var(--line);background:#111b22;width:31px;height:31px;border-radius:8px;color:var(--ink);font-size:20px}
+    .form-grid{padding:20px 24px 24px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .form-field.full{grid-column:1/-1}
+    .form-field label{display:block;color:#acbbc0;font-size:11px;font-weight:750;margin-bottom:6px}
+    .form-field input,.form-field select{height:40px}
+    .modal-actions{grid-column:1/-1;display:flex;justify-content:flex-end;gap:9px;padding-top:8px}
+    .toast{position:fixed;bottom:22px;right:22px;background:#172720;color:#eafff2;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);padding:13px 17px;border-radius:10px;box-shadow:var(--shadow),var(--glow);font-size:13px;z-index:20;opacity:0;transform:translateY(8px);pointer-events:none;transition:.2s}
+    .toast.show{opacity:1;transform:translateY(0)}
+    .toast.error{background:#351a20;border-color:var(--danger);color:#ffe5e8}
+
+    @media(max-width:850px){
+      .shell{grid-template-columns:76px minmax(0,1fr)}
+      aside{padding:22px 10px}
+      .brand{padding:0 8px 30px}
+      .brand-name,.nav-label,.nav-link .nav-text,.tip,.user-info{display:none}
+      .nav-link{justify-content:center;padding:12px}
+      .nav-link .icon{font-size:19px}
+      .user{justify-content:center;padding:16px 0 0}
+      .stats{gap:10px}
+      .stat{padding:15px}
+      .stat-value{font-size:21px}
+    }
+
+    @media(max-width:620px){
+      .shell{display:block}
+      aside{min-height:auto;height:62px;padding:8px 12px;flex-direction:row;align-items:center;justify-content:space-between}
+      .brand{padding:0}
+      .brand-mark{height:36px;width:36px}
+      .nav-label,.nav-link:not(.active),.sidebar-bottom{display:none}
+      .nav-link.active{padding:8px 12px}
+      .page-heading{align-items:flex-start;flex-direction:column}
+      .page-heading .primary{width:100%}
+      main{padding:20px 14px 32px}
+      .topline{margin-bottom:24px}
+      .stats{grid-template-columns:1fr;gap:9px}
+      .stat{min-height:82px}
+      .filters{padding:0 14px 14px}
+      .card-head{padding:17px 14px 13px}
+      .price-filter{flex:1}
+      .price-filter input{min-width:0;width:50%}
+      .filters select{flex:1}
+      .form-grid{grid-template-columns:1fr}
+      .form-field.full,.modal-actions{grid-column:auto}
+      .modal{max-height:92vh;overflow:auto}
+      .modal-head,.form-grid{padding-left:18px;padding-right:18px}
+      .theme-select{max-width:118px;font-size:11px}
+    }
+  </style>
+</head>
+<body data-theme="neon">
+  <div class="shell">
+    <aside>
+      <div class="brand">
+        <div class="brand-mark">M</div>
+        <div class="brand-name">MotorDesk<small>DEALER WORKSPACE</small></div>
+      </div>
+      <div class="nav-label">Workspace</div>
+      <a class="nav-link active" href="#inventory"><span class="icon">▦</span><span class="nav-text">Inventory</span></a>
+      <a class="nav-link" href="#inventory"><span class="icon">↗</span><span class="nav-text">Vehicle records</span></a>
+      <div class="sidebar-bottom">
+        <div class="tip"><strong>Inventory, in one place</strong>Manage vehicle details and keep your dealership list up to date.</div>
+        <div class="user">
+          <div class="avatar">MD</div>
+          <div class="user-info"><span>Dealer workspace</span><small>Vehicle management</small></div>
+        </div>
+      </div>
+    </aside>
+
+    <main id="inventory">
+      <div class="topline">
+        <div class="crumb">Workspace&nbsp; / &nbsp;<strong>Inventory</strong></div>
+        <div class="top-actions">
+          <select class="theme-select" id="themeSelect" aria-label="Choose color theme">
+            <option value="neon">Neon Garage</option>
+            <option value="electric">Electric Blue</option>
+            <option value="vapor">Vaporwave</option>
+          </select>
+          <span id="today"></span>
+          <button class="icon-button" id="refreshBtn" title="Refresh inventory">↻</button>
+        </div>
+      </div>
+
+      <section class="page-heading">
+        <div>
+          <div class="eyebrow">Vehicle operations</div>
+          <h1>Vehicle inventory</h1>
+          <p>View, search, and manage the vehicles in your dealership.</p>
+        </div>
+        <button class="primary" id="addBtn"><span class="plus">＋</span>Add vehicle</button>
+      </section>
+
+      <section class="stats">
+        <article class="stat">
+          <div><div class="stat-label">Vehicles in inventory</div><div class="stat-value" id="totalStat">—</div><div class="stat-note">Across all vehicle types</div></div>
+          <div class="stat-icon">▣</div>
+        </article>
+        <article class="stat">
+          <div><div class="stat-label">Total inventory value</div><div class="stat-value" id="valueStat">—</div><div class="stat-note">Based on listed prices</div></div>
+          <div class="stat-icon">₹</div>
+        </article>
+        <article class="stat">
+          <div><div class="stat-label">Average model year</div><div class="stat-value" id="yearStat">—</div><div class="stat-note">Across vehicles in stock</div></div>
+          <div class="stat-icon">◷</div>
+        </article>
+      </section>
+
+      <section class="content-card">
+        <div class="card-head">
+          <div><h2>All vehicles</h2><p>Search and refine the inventory list.</p></div>
+          <span class="count-pill" id="countPill">0 vehicles</span>
+        </div>
+
+        <div class="filters">
+          <div class="searchbox"><span>⌕</span><input class="field" id="brandSearch" type="search" placeholder="Search by brand…"></div>
+          <select class="field" id="fuelFilter">
+            <option value="">All fuel types</option>
+            <option>Petrol</option><option>Diesel</option><option>CNG</option><option>EV</option><option>Hybrid</option>
+          </select>
+          <div class="price-filter">
+            <input class="field" id="minPrice" type="number" min="0" placeholder="Min price">
+            <input class="field" id="maxPrice" type="number" min="0" placeholder="Max price">
+          </div>
+          <button class="quiet-button" id="clearFilters">Clear</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Vehicle</th><th>Type</th><th>Fuel</th><th>Year</th><th>Price</th><th>Registration</th><th>Actions</th></tr></thead>
+            <tbody id="vehicleRows"><tr><td colspan="7" class="loading">Loading inventory…</td></tr></tbody>
+          </table>
+        </div>
+        <div class="table-foot"><span id="tableStatus">Connected to vehicle service</span><span>Prices shown in INR</span></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="overlay" id="vehicleModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div><h2 id="modalTitle">Add vehicle</h2><p>Enter the vehicle details for your inventory.</p></div>
+        <button class="close" type="button" id="closeModal" aria-label="Close">×</button>
+      </div>
+      <form class="form-grid" id="vehicleForm">
+        <input type="hidden" name="vehicleId">
+        <div class="form-field"><label for="brand">Brand *</label><input class="field" id="brand" name="brand" required maxlength="100" placeholder="e.g. Toyota"></div>
+        <div class="form-field"><label for="model">Model *</label><input class="field" id="model" name="model" required maxlength="100" placeholder="e.g. Innova Hycross"></div>
+        <div class="form-field"><label for="vehicleType">Vehicle type</label><input class="field" id="vehicleType" name="vehicleType" maxlength="50" placeholder="SUV, Sedan…"></div>
+        <div class="form-field">
+          <label for="fuelType">Fuel type</label>
+          <select class="field" id="fuelType" name="fuelType">
+            <option value="">Select fuel</option>
+            <option>Petrol</option><option>Diesel</option><option>CNG</option><option>EV</option><option>Hybrid</option>
+          </select>
+        </div>
+        <div class="form-field"><label for="manufacturingYear">Manufacturing year</label><input class="field" id="manufacturingYear" name="manufacturingYear" type="number" min="1900" max="2100" placeholder="e.g. 2025"></div>
+        <div class="form-field"><label for="price">Price (₹)</label><input class="field" id="price" name="price" type="number" min="0" step="0.01" placeholder="e.g. 1500000"></div>
+        <div class="form-field full"><label for="registrationNumber">Registration number</label><input class="field" id="registrationNumber" name="registrationNumber" maxlength="20" placeholder="e.g. MH12XY1234"></div>
+        <div class="modal-actions">
+          <button class="quiet-button" type="button" id="cancelBtn">Cancel</button>
+          <button class="primary" type="submit" id="saveBtn">Save vehicle</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const API = "/api/vehicles";
+    let vehicles = [];
+    let serverFiltered = null;
+    let filterRequest = 0;
+
+    const rows = document.getElementById("vehicleRows");
+    const form = document.getElementById("vehicleForm");
+    const modal = document.getElementById("vehicleModal");
+    const money = new Intl.NumberFormat("en-IN", {
+      style: "currency",
+      currency: "INR",
+      maximumFractionDigits: 0
+    });
+
+    document.getElementById("today").textContent =
+      new Intl.DateTimeFormat("en-IN", { dateStyle: "medium" }).format(new Date());
+
+    const themeSelect = document.getElementById("themeSelect");
+    const savedTheme = localStorage.getItem("motordesk-theme") || "neon";
+    document.body.dataset.theme = savedTheme;
+    themeSelect.value = savedTheme;
+
+    themeSelect.addEventListener("change", () => {
+      document.body.dataset.theme = themeSelect.value;
+      localStorage.setItem("motordesk-theme", themeSelect.value);
+    });
+
+    async function request(url, options = {}) {
+      const response = await fetch(url, {
+        headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+        ...options
+      });
+
+      const text = await response.text();
+      let body = null;
+
+      try {
+        body = text ? JSON.parse(text) : null;
+      } catch {
+        body = text;
+      }
+
+      if (!response.ok) {
+        throw new Error(body?.detail || body?.message || body || `Request failed (${response.status})`);
+      }
+
+      return body;
+    }
+
+    function showToast(message, error = false) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.toggle("error", error);
+      toast.classList.add("show");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.classList.remove("show"), 3200);
+    }
+
+    function renderStats(list) {
+      document.getElementById("totalStat").textContent = list.length;
+
+      const total = list.reduce((sum, item) => sum + Number(item.price || 0), 0);
+      document.getElementById("valueStat").textContent = money.format(total);
+
+      const years = list.map(item => Number(item.manufacturingYear)).filter(Boolean);
+      document.getElementById("yearStat").textContent = years.length
+        ? Math.round(years.reduce((a, b) => a + b, 0) / years.length)
+        : "—";
+    }
+
+    function filteredVehicles() {
+      const brand = document.getElementById("brandSearch").value.trim().toLowerCase();
+      const fuel = document.getElementById("fuelFilter").value.toLowerCase();
+      const min = document.getElementById("minPrice").value;
+      const max = document.getElementById("maxPrice").value;
+
+      return vehicles.filter(v =>
+        (!brand || String(v.brand || "").toLowerCase().includes(brand)) &&
+        (!fuel || String(v.fuelType || "").toLowerCase() === fuel) &&
+        (min === "" || Number(v.price || 0) >= Number(min)) &&
+        (max === "" || Number(v.price || 0) <= Number(max))
+      );
+    }
+
+    function render() {
+      renderStats(vehicles);
+      const shown = serverFiltered ?? filteredVehicles();
+
+      document.getElementById("countPill").textContent =
+        `${shown.length} vehicle${shown.length === 1 ? "" : "s"}`;
+
+      if (!shown.length) {
+        rows.innerHTML = `<tr><td colspan="7"><div class="empty">
+          <b>${vehicles.length ? "No matching vehicles" : "Your inventory is ready"}</b>
+          ${vehicles.length ? "Try changing your filters." : "Add a vehicle to get started."}
+        </div></td></tr>`;
+        return;
+      }
+
+      rows.innerHTML = shown.map(v => `<tr>
+        <td><div class="vehicle-cell"><div class="vehicle-icon">🚘</div><div>
+          <div class="vehicle-name">${escapeHtml(v.brand)} ${escapeHtml(v.model)}</div>
+          <div class="vehicle-sub">ID #${v.vehicleId}</div>
+        </div></div></td>
+        <td>${v.vehicleType ? `<span class="tag">${escapeHtml(v.vehicleType)}</span>` : "—"}</td>
+        <td>${v.fuelType ? `<span class="tag fuel-tag">${escapeHtml(v.fuelType)}</span>` : "—"}</td>
+        <td>${v.manufacturingYear ?? "—"}</td>
+        <td class="price">${v.price == null ? "—" : money.format(Number(v.price))}</td>
+        <td>${escapeHtml(v.registrationNumber || "—")}</td>
+        <td><div class="actions">
+          <button class="small-btn" data-edit="${v.vehicleId}">Edit</button>
+          <button class="small-btn delete" data-delete="${v.vehicleId}">Delete</button>
+        </div></td>
+      </tr>`).join("");
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, ch => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[ch]));
+    }
+
+    async function loadVehicles() {
+      rows.innerHTML = '<tr><td colspan="7" class="loading">Loading inventory…</td></tr>';
+
+      try {
+        const data = await request(API);
+        vehicles = Array.isArray(data) ? data : [];
+        serverFiltered = null;
+        document.getElementById("tableStatus").textContent = "Connected to vehicle service";
+        render();
+      } catch (error) {
+        vehicles = [];
+        serverFiltered = null;
+        rows.innerHTML = `<tr><td colspan="7"><div class="empty">
+          <b>Could not load vehicles</b>${escapeHtml(error.message)}<br>
+          Make sure the Spring Boot app is running, then refresh.
+        </div></td></tr>`;
+        document.getElementById("tableStatus").textContent = "Service unavailable";
+        renderStats([]);
+        document.getElementById("countPill").textContent = "0 vehicles";
+      }
+    }
+
+    function openModal(vehicle = null) {
+      form.reset();
+      form.elements.vehicleId.value = vehicle?.vehicleId ?? "";
+      document.getElementById("modalTitle").textContent = vehicle ? "Edit vehicle" : "Add vehicle";
+      document.getElementById("saveBtn").textContent = vehicle ? "Save changes" : "Save vehicle";
+
+      if (vehicle) {
+        for (const key of ["brand", "model", "vehicleType", "fuelType",
+          "manufacturingYear", "price", "registrationNumber"]) {
+          form.elements[key].value = vehicle[key] ?? "";
+        }
+      }
+
+      modal.classList.add("open");
+      setTimeout(() => form.elements.brand.focus(), 50);
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+    }
+
+    document.getElementById("addBtn").addEventListener("click", () => openModal());
+    document.getElementById("closeModal").addEventListener("click", closeModal);
+    document.getElementById("cancelBtn").addEventListener("click", closeModal);
+    document.getElementById("refreshBtn").addEventListener("click", loadVehicles);
+
+    modal.addEventListener("click", event => {
+      if (event.target === modal) closeModal();
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeModal();
+    });
+
+    let searchTimer;
+
+    document.getElementById("brandSearch").addEventListener("input", () => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(applyFilters, 250);
+    });
+
+    for (const id of ["fuelFilter", "minPrice", "maxPrice"]) {
+      document.getElementById(id).addEventListener("input", applyFilters);
+    }
+
+    async function applyFilters() {
+      const token = ++filterRequest;
+      const brand = document.getElementById("brandSearch").value.trim();
+      const fuel = document.getElementById("fuelFilter").value;
+      const min = document.getElementById("minPrice").value;
+      const max = document.getElementById("maxPrice").value;
+      let url = null;
+
+      if (brand && !fuel && !min && !max) {
+        url = `${API}/search?brand=${encodeURIComponent(brand)}`;
+      } else if (fuel && !brand && !min && !max) {
+        url = `${API}/fuel/${encodeURIComponent(fuel)}`;
+      } else if (min !== "" && max !== "" && !brand && !fuel) {
+        url = `${API}/price-range?min=${encodeURIComponent(min)}&max=${encodeURIComponent(max)}`;
+      }
+
+      if (!url) {
+        serverFiltered = null;
+        render();
+        return;
+      }
+
+      try {
+        const data = await request(url);
+        if (token !== filterRequest) return;
+        serverFiltered = Array.isArray(data) ? data : [];
+        render();
+      } catch (error) {
+        if (token !== filterRequest) return;
+        serverFiltered = null;
+        render();
+        showToast(error.message, true);
+      }
+    }
+
+    document.getElementById("clearFilters").addEventListener("click", () => {
+      filterRequest++;
+      serverFiltered = null;
+      document.getElementById("brandSearch").value = "";
+      document.getElementById("fuelFilter").value = "";
+      document.getElementById("minPrice").value = "";
+      document.getElementById("maxPrice").value = "";
+      render();
+    });
+
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+
+      const data = Object.fromEntries(new FormData(form).entries());
+      const id = data.vehicleId;
+      const year = data.manufacturingYear ? Number(data.manufacturingYear) : null;
+
+      if (year && year > new Date().getFullYear()) {
+        showToast("Manufacturing year cannot be in the future.", true);
+        return;
+      }
+
+      const payload = {
+        brand: data.brand.trim(),
+        model: data.model.trim(),
+        vehicleType: data.vehicleType,
+        fuelType: data.fuelType,
+        manufacturingYear: year,
+        price: data.price ? Number(data.price) : null,
+        registrationNumber: data.registrationNumber.trim()
+      };
+
+      try {
+        await request(id ? `${API}/${id}` : API, {
+          method: id ? "PUT" : "POST",
+          body: JSON.stringify(payload)
+        });
+
+        closeModal();
+        await loadVehicles();
+        showToast(id ? "Vehicle updated." : "Vehicle added.");
+      } catch (error) {
+        showToast(error.message, true);
+      }
+    });
+
+    rows.addEventListener("click", async event => {
+      const editId = event.target.dataset.edit;
+      const deleteId = event.target.dataset.delete;
+
+      if (editId) {
+        const vehicle = vehicles.find(v => String(v.vehicleId) === editId);
+        if (vehicle) openModal(vehicle);
+      }
+
+      if (deleteId && confirm(`Delete vehicle #${deleteId}? This cannot be undone.`)) {
+        try {
+          await request(`${API}/${deleteId}`, { method: "DELETE" });
+          await loadVehicles();
+          showToast("Vehicle deleted.");
+        } catch (error) {
+          showToast(error.message, true);
+        }
+      }
+    });
+
+    loadVehicles();
+  </script>
+</body>
+</html>

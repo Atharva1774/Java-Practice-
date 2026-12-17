@@ -1,0 +1,10 @@
+CREATE DATABASE IF NOT EXISTS academy;
+USE academy;
+
+CREATE TABLE IF NOT EXISTS student (
+    student_id INT AUTO_INCREMENT PRIMARY KEY,
+    full_name  VARCHAR(100) NOT NULL,
+    email      VARCHAR(150) NOT NULL UNIQUE,
+    age        INT NOT NULL CHECK (age BETWEEN 16 AND 100),
+    course     VARCHAR(80)  NOT NULL
+);

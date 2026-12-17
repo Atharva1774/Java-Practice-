@@ -1,0 +1,18 @@
+Main JDBC Components 
+Driver:-Database specific implementation that allows java to communicate with the dbms 
+Drivemanager:- Obtains a database connection using database URL and credentials (common for inductory examples)
+Connection:- re
+presents a database session and supports transaction configuration 
+
+
+                      JAVA APPLICATION 
+                              |
+                              |
+                           JDBC API
+                              |
+                              |
+                        JDBC Driver
+                              |
+                              |
+                     Relational Database
+

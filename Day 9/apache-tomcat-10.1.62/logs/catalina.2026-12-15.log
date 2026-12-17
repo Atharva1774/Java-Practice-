@@ -1,0 +1,207 @@
+15-Dec-2026 10:18:35.181 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version name:   Apache Tomcat/10.1.62
+15-Dec-2026 10:18:35.189 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Nov 10 2026 14:07:24 UTC
+15-Dec-2026 10:18:35.190 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version number: 10.1.62.0
+15-Dec-2026 10:18:35.190 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Windows 11
+15-Dec-2026 10:18:35.190 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            10.0
+15-Dec-2026 10:18:35.190 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+15-Dec-2026 10:18:35.192 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot
+15-Dec-2026 10:18:35.192 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           21.0.13.1+2-LTS
+15-Dec-2026 10:18:35.192 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Eclipse Adoptium
+15-Dec-2026 10:18:35.192 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         D:\Java Practice\Day 9\apache-tomcat-10.1.62
+15-Dec-2026 10:18:35.193 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         D:\Java Practice\Day 9\apache-tomcat-10.1.62
+15-Dec-2026 10:18:35.205 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=D:\Java Practice\Day 9\apache-tomcat-10.1.62\conf\logging.properties
+15-Dec-2026 10:18:35.205 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+15-Dec-2026 10:18:35.205 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djdk.tls.ephemeralDHKeySize=2048
+15-Dec-2026 10:18:35.205 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.protocol.handler.pkgs=org.apache.catalina.webresources
+15-Dec-2026 10:18:35.205 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dsun.io.useCanonCaches=false
+15-Dec-2026 10:18:35.205 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.lang=ALL-UNNAMED
+15-Dec-2026 10:18:35.205 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.lang.reflect=ALL-UNNAMED
+15-Dec-2026 10:18:35.205 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.io=ALL-UNNAMED
+15-Dec-2026 10:18:35.205 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util=ALL-UNNAMED
+15-Dec-2026 10:18:35.205 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+15-Dec-2026 10:18:35.205 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+15-Dec-2026 10:18:35.205 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=D:\Java Practice\Day 9\apache-tomcat-10.1.62
+15-Dec-2026 10:18:35.212 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=D:\Java Practice\Day 9\apache-tomcat-10.1.62
+15-Dec-2026 10:18:35.212 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=D:\Java Practice\Day 9\apache-tomcat-10.1.62\temp
+15-Dec-2026 10:18:35.340 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent Loaded Apache Tomcat Native library [2.0.17] using APR version [1.7.6].
+15-Dec-2026 10:18:35.350 INFO [main] org.apache.catalina.core.AprLifecycleListener.initializeSSL OpenSSL successfully initialized [OpenSSL 3.5.9 29 Sep 2026]
+15-Dec-2026 10:18:35.711 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+15-Dec-2026 10:18:35.746 INFO [main] org.apache.catalina.startup.Catalina.load Server initialization in [826] milliseconds
+15-Dec-2026 10:18:35.823 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service [Catalina]
+15-Dec-2026 10:18:35.823 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/10.1.62]
+15-Dec-2026 10:18:35.874 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deploying web application archive [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\hello-world-servlet-jsp.war]
+15-Dec-2026 10:18:36.692 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+15-Dec-2026 10:18:36.779 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deployment of web application archive [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\hello-world-servlet-jsp.war] has finished in [905] ms
+15-Dec-2026 10:18:36.784 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deploying web application archive [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\servlet-jsp-academy.war]
+15-Dec-2026 10:18:37.556 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+15-Dec-2026 10:18:37.577 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deployment of web application archive [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\servlet-jsp-academy.war] has finished in [793] ms
+15-Dec-2026 10:18:37.577 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\docs]
+15-Dec-2026 10:18:37.631 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\docs] has finished in [54] ms
+15-Dec-2026 10:18:37.631 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\examples]
+15-Dec-2026 10:18:37.988 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\examples] has finished in [357] ms
+15-Dec-2026 10:18:37.988 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\host-manager]
+15-Dec-2026 10:18:38.019 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\host-manager] has finished in [31] ms
+15-Dec-2026 10:18:38.019 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\manager]
+15-Dec-2026 10:18:38.063 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\manager] has finished in [42] ms
+15-Dec-2026 10:18:38.063 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\ROOT]
+15-Dec-2026 10:18:38.088 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\ROOT] has finished in [25] ms
+15-Dec-2026 10:18:38.094 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-8080"]
+15-Dec-2026 10:18:38.117 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in [2379] milliseconds
+15-Dec-2026 10:28:39.472 INFO [Catalina-utility-2] org.apache.catalina.startup.HostConfig.deployWAR Deploying web application archive [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\StudentRegistration.war]
+15-Dec-2026 10:28:40.228 INFO [Catalina-utility-2] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+15-Dec-2026 10:28:40.236 INFO [Catalina-utility-2] org.apache.catalina.startup.HostConfig.deployWAR Deployment of web application archive [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\StudentRegistration.war] has finished in [764] ms
+15-Dec-2026 10:29:17.633 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version name:   Apache Tomcat/10.1.62
+15-Dec-2026 10:29:17.646 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Nov 10 2026 14:07:24 UTC
+15-Dec-2026 10:29:17.646 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version number: 10.1.62.0
+15-Dec-2026 10:29:17.646 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Windows 11
+15-Dec-2026 10:29:17.646 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            10.0
+15-Dec-2026 10:29:17.646 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+15-Dec-2026 10:29:17.646 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot
+15-Dec-2026 10:29:17.646 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           21.0.13.1+2-LTS
+15-Dec-2026 10:29:17.649 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Eclipse Adoptium
+15-Dec-2026 10:29:17.651 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         D:\Java Practice\Day 9\apache-tomcat-10.1.62
+15-Dec-2026 10:29:17.651 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         D:\Java Practice\Day 9\apache-tomcat-10.1.62
+15-Dec-2026 10:29:17.656 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=D:\Java Practice\Day 9\apache-tomcat-10.1.62\conf\logging.properties
+15-Dec-2026 10:29:17.656 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+15-Dec-2026 10:29:17.656 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djdk.tls.ephemeralDHKeySize=2048
+15-Dec-2026 10:29:17.656 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.protocol.handler.pkgs=org.apache.catalina.webresources
+15-Dec-2026 10:29:17.656 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dsun.io.useCanonCaches=false
+15-Dec-2026 10:29:17.656 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.lang=ALL-UNNAMED
+15-Dec-2026 10:29:17.656 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.lang.reflect=ALL-UNNAMED
+15-Dec-2026 10:29:17.656 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.io=ALL-UNNAMED
+15-Dec-2026 10:29:17.656 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util=ALL-UNNAMED
+15-Dec-2026 10:29:17.656 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+15-Dec-2026 10:29:17.656 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+15-Dec-2026 10:29:17.656 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=D:\Java Practice\Day 9\apache-tomcat-10.1.62
+15-Dec-2026 10:29:17.656 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=D:\Java Practice\Day 9\apache-tomcat-10.1.62
+15-Dec-2026 10:29:17.656 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=D:\Java Practice\Day 9\apache-tomcat-10.1.62\temp
+15-Dec-2026 10:29:17.656 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent Loaded Apache Tomcat Native library [2.0.17] using APR version [1.7.6].
+15-Dec-2026 10:29:17.672 INFO [main] org.apache.catalina.core.AprLifecycleListener.initializeSSL OpenSSL successfully initialized [OpenSSL 3.5.9 29 Sep 2026]
+15-Dec-2026 10:29:17.952 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+15-Dec-2026 10:29:17.974 INFO [main] org.apache.catalina.startup.Catalina.load Server initialization in [493] milliseconds
+15-Dec-2026 10:29:18.024 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service [Catalina]
+15-Dec-2026 10:29:18.024 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/10.1.62]
+15-Dec-2026 10:29:18.052 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deploying web application archive [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\hello-world-servlet-jsp.war]
+15-Dec-2026 10:29:18.688 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+15-Dec-2026 10:29:18.753 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deployment of web application archive [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\hello-world-servlet-jsp.war] has finished in [701] ms
+15-Dec-2026 10:29:18.753 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deploying web application archive [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\servlet-jsp-academy.war]
+15-Dec-2026 10:29:19.220 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+15-Dec-2026 10:29:19.239 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deployment of web application archive [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\servlet-jsp-academy.war] has finished in [486] ms
+15-Dec-2026 10:29:19.239 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deploying web application archive [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\StudentRegistration.war]
+15-Dec-2026 10:29:19.492 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+15-Dec-2026 10:29:19.503 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deployment of web application archive [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\StudentRegistration.war] has finished in [264] ms
+15-Dec-2026 10:29:19.503 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\docs]
+15-Dec-2026 10:29:19.531 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\docs] has finished in [28] ms
+15-Dec-2026 10:29:19.531 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\examples]
+15-Dec-2026 10:29:19.724 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\examples] has finished in [193] ms
+15-Dec-2026 10:29:19.724 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\host-manager]
+15-Dec-2026 10:29:19.745 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\host-manager] has finished in [21] ms
+15-Dec-2026 10:29:19.745 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\manager]
+15-Dec-2026 10:29:19.769 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\manager] has finished in [24] ms
+15-Dec-2026 10:29:19.769 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\ROOT]
+15-Dec-2026 10:29:19.791 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\ROOT] has finished in [20] ms
+15-Dec-2026 10:29:19.792 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-8080"]
+15-Dec-2026 10:29:19.808 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in [1840] milliseconds
+15-Dec-2026 11:37:13.251 INFO [Catalina-utility-2] org.apache.catalina.startup.HostConfig.deployWAR Deploying web application archive [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\StudentDirectory.war]
+15-Dec-2026 11:37:14.850 INFO [Catalina-utility-2] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+15-Dec-2026 11:37:14.913 INFO [Catalina-utility-2] org.apache.catalina.startup.HostConfig.deployWAR Deployment of web application archive [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\StudentDirectory.war] has finished in [1,667] ms
+15-Dec-2026 11:37:30.916 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version name:   Apache Tomcat/10.1.62
+15-Dec-2026 11:37:30.923 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Nov 10 2026 14:07:24 UTC
+15-Dec-2026 11:37:30.925 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version number: 10.1.62.0
+15-Dec-2026 11:37:30.927 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Windows 11
+15-Dec-2026 11:37:30.927 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            10.0
+15-Dec-2026 11:37:30.927 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+15-Dec-2026 11:37:30.927 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot
+15-Dec-2026 11:37:30.927 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           21.0.13.1+2-LTS
+15-Dec-2026 11:37:30.927 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Eclipse Adoptium
+15-Dec-2026 11:37:30.927 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         D:\Java Practice\Day 9\apache-tomcat-10.1.62
+15-Dec-2026 11:37:30.927 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         D:\Java Practice\Day 9\apache-tomcat-10.1.62
+15-Dec-2026 11:37:30.937 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=D:\Java Practice\Day 9\apache-tomcat-10.1.62\conf\logging.properties
+15-Dec-2026 11:37:30.937 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+15-Dec-2026 11:37:30.937 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djdk.tls.ephemeralDHKeySize=2048
+15-Dec-2026 11:37:30.937 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.protocol.handler.pkgs=org.apache.catalina.webresources
+15-Dec-2026 11:37:30.937 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dsun.io.useCanonCaches=false
+15-Dec-2026 11:37:30.937 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.lang=ALL-UNNAMED
+15-Dec-2026 11:37:30.937 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.lang.reflect=ALL-UNNAMED
+15-Dec-2026 11:37:30.937 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.io=ALL-UNNAMED
+15-Dec-2026 11:37:30.937 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util=ALL-UNNAMED
+15-Dec-2026 11:37:30.937 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+15-Dec-2026 11:37:30.937 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+15-Dec-2026 11:37:30.937 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=D:\Java Practice\Day 9\apache-tomcat-10.1.62
+15-Dec-2026 11:37:30.937 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=D:\Java Practice\Day 9\apache-tomcat-10.1.62
+15-Dec-2026 11:37:30.937 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=D:\Java Practice\Day 9\apache-tomcat-10.1.62\temp
+15-Dec-2026 11:37:30.937 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent Loaded Apache Tomcat Native library [2.0.17] using APR version [1.7.6].
+15-Dec-2026 11:37:30.937 INFO [main] org.apache.catalina.core.AprLifecycleListener.initializeSSL OpenSSL successfully initialized [OpenSSL 3.5.9 29 Sep 2026]
+15-Dec-2026 11:37:31.233 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+15-Dec-2026 11:37:31.248 SEVERE [main] org.apache.catalina.util.LifecycleBase.handleSubClassException Failed to initialize component [Connector["http-nio-8080"]]
+	org.apache.catalina.LifecycleException: Protocol handler initialization failed
+		at org.apache.catalina.connector.Connector.initInternal(Connector.java:1312)
+		at org.apache.catalina.util.LifecycleBase.init(LifecycleBase.java:128)
+		at org.apache.catalina.core.StandardService.initInternal(StandardService.java:543)
+		at org.apache.catalina.util.LifecycleBase.init(LifecycleBase.java:128)
+		at org.apache.catalina.core.StandardServer.initInternal(StandardServer.java:969)
+		at org.apache.catalina.util.LifecycleBase.init(LifecycleBase.java:128)
+		at org.apache.catalina.startup.Catalina.load(Catalina.java:851)
+		at org.apache.catalina.startup.Catalina.start(Catalina.java:898)
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+		at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+		at org.apache.catalina.startup.Bootstrap.start(Bootstrap.java:348)
+		at org.apache.catalina.startup.Bootstrap.main(Bootstrap.java:485)
+	Caused by: java.net.BindException: Address already in use: bind
+		at java.base/sun.nio.ch.Net.bind0(Native Method)
+		at java.base/sun.nio.ch.Net.bind(Net.java:577)
+		at java.base/sun.nio.ch.ServerSocketChannelImpl.netBind(ServerSocketChannelImpl.java:344)
+		at java.base/sun.nio.ch.ServerSocketChannelImpl.bind(ServerSocketChannelImpl.java:301)
+		at org.apache.tomcat.util.net.NioEndpoint.initServerSocket(NioEndpoint.java:494)
+		at org.apache.tomcat.util.net.NioEndpoint.bind(NioEndpoint.java:378)
+		at org.apache.tomcat.util.net.AbstractEndpoint.bindWithCleanup(AbstractEndpoint.java:1967)
+		at org.apache.tomcat.util.net.AbstractEndpoint.init(AbstractEndpoint.java:1985)
+		at org.apache.coyote.AbstractProtocol.init(AbstractProtocol.java:962)
+		at org.apache.coyote.http11.AbstractHttp11Protocol.init(AbstractHttp11Protocol.java:95)
+		at org.apache.catalina.connector.Connector.initInternal(Connector.java:1310)
+		... 11 more
+15-Dec-2026 11:37:31.249 INFO [main] org.apache.catalina.startup.Catalina.load Server initialization in [486] milliseconds
+15-Dec-2026 11:37:31.295 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service [Catalina]
+15-Dec-2026 11:37:31.295 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/10.1.62]
+15-Dec-2026 11:37:31.319 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deploying web application archive [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\hello-world-servlet-jsp.war]
+15-Dec-2026 11:37:31.951 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+15-Dec-2026 11:37:32.012 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deployment of web application archive [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\hello-world-servlet-jsp.war] has finished in [693] ms
+15-Dec-2026 11:37:32.012 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deploying web application archive [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\servlet-jsp-academy.war]
+15-Dec-2026 11:37:32.574 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+15-Dec-2026 11:37:32.585 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deployment of web application archive [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\servlet-jsp-academy.war] has finished in [573] ms
+15-Dec-2026 11:37:32.585 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deploying web application archive [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\StudentDirectory.war]
+15-Dec-2026 11:37:33.046 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+15-Dec-2026 11:37:33.061 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deployment of web application archive [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\StudentDirectory.war] has finished in [476] ms
+15-Dec-2026 11:37:33.072 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deploying web application archive [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\StudentRegistration.war]
+15-Dec-2026 11:37:33.342 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+15-Dec-2026 11:37:33.350 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deployment of web application archive [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\StudentRegistration.war] has finished in [275] ms
+15-Dec-2026 11:37:33.350 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\docs]
+15-Dec-2026 11:37:33.374 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\docs] has finished in [24] ms
+15-Dec-2026 11:37:33.374 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\examples]
+15-Dec-2026 11:37:33.628 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\examples] has finished in [254] ms
+15-Dec-2026 11:37:33.628 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\host-manager]
+15-Dec-2026 11:37:33.660 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\host-manager] has finished in [32] ms
+15-Dec-2026 11:37:33.662 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\manager]
+15-Dec-2026 11:37:33.681 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\manager] has finished in [19] ms
+15-Dec-2026 11:37:33.681 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\ROOT]
+15-Dec-2026 11:37:33.691 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\Java Practice\Day 9\apache-tomcat-10.1.62\webapps\ROOT] has finished in [10] ms
+15-Dec-2026 11:37:33.691 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in [2455] milliseconds
+15-Dec-2026 11:37:33.711 SEVERE [main] org.apache.catalina.core.StandardServer.await Failed to create server shutdown socket on address [localhost] and port [8005] (base port [8005] and offset [0])
+	java.net.BindException: Address already in use: bind
+		at java.base/sun.nio.ch.Net.bind0(Native Method)
+		at java.base/sun.nio.ch.Net.bind(Net.java:577)
+		at java.base/sun.nio.ch.Net.bind(Net.java:566)
+		at java.base/sun.nio.ch.NioSocketImpl.bind(NioSocketImpl.java:636)
+		at java.base/java.net.ServerSocket.bind(ServerSocket.java:391)
+		at java.base/java.net.ServerSocket.<init>(ServerSocket.java:278)
+		at org.apache.catalina.core.StandardServer.await(StandardServer.java:538)
+		at org.apache.catalina.startup.Catalina.await(Catalina.java:1012)
+		at org.apache.catalina.startup.Catalina.start(Catalina.java:961)
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+		at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+		at org.apache.catalina.startup.Bootstrap.start(Bootstrap.java:348)
+		at org.apache.catalina.startup.Bootstrap.main(Bootstrap.java:485)
+15-Dec-2026 11:37:33.711 INFO [main] org.apache.coyote.AbstractProtocol.pause Pausing ProtocolHandler ["http-nio-8080"]
+15-Dec-2026 11:37:33.711 INFO [main] org.apache.catalina.core.StandardService.stopInternal Stopping service [Catalina]
+15-Dec-2026 11:37:33.744 INFO [main] org.apache.coyote.AbstractProtocol.stop Stopping ProtocolHandler ["http-nio-8080"]
+15-Dec-2026 11:37:33.744 INFO [main] org.apache.coyote.AbstractProtocol.destroy Destroying ProtocolHandler ["http-nio-8080"]

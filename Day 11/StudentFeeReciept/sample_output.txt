@@ -1,0 +1,47 @@
+SAMPLE CONSOLE OUTPUT (computed from the sample data in fee_setup.sql)
+Replace with a real screenshot/copy of your own run before submitting.
+
+===== Fee Collection Report =====
+1. Student-wise fee report
+2. Collection by payment mode
+3. Search report by student ID
+4. Exit
+Enter choice: 1
+
+STUDENT-WISE FEE REPORT
+ID   Name               Course                   Fee        Paid     Balance  Status        
+--------------------------------------------------------------------------------------------
+1    Asha Verma         Java Full Stack    50,000.00   35,000.00   15,000.00  Partially Paid
+2    Ravi Kumar         Python             40,000.00   40,000.00        0.00  Paid          
+3    Mina Patel         Java Full Stack    50,000.00   10,000.00   40,000.00  Partially Paid
+4    Karan Shah         Data Science       60,000.00   40,000.00   20,000.00  Partially Paid
+5    Neha Roy           Python             40,000.00        0.00   40,000.00  Pending       
+6    Arjun Singh        Java Full Stack    50,000.00   30,000.00   20,000.00  Partially Paid
+--------------------------------------------------------------------------------------------
+     TOTAL                                290,000.00  155,000.00  135,000.00
+
+Enter choice: 2
+
+COLLECTION BY PAYMENT MODE
+Payment Mode     Payments  Total Collected
+------------------------------------------
+Cash                    3        55,000.00
+UPI                     3        55,000.00
+Card                    2        45,000.00
+------------------------------------------
+GRAND TOTAL             8       155,000.00
+
+Enter choice: 3
+Enter student ID: 5
+
+ID   Name               Course                   Fee        Paid     Balance  Status        
+--------------------------------------------------------------------------------------------
+5    Neha Roy           Python             40,000.00        0.00   40,000.00  Pending       
+Note: this student has made no payments yet.
+
+Enter choice: 3
+Enter student ID: 99
+Student with ID 99 not found.
+
+Enter choice: 4
+Exiting. Goodbye!
