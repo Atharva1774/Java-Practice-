@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hospital Appointment System</title>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 40px;
+            font-family: Arial;
+            color: white;
+            background: linear-gradient(135deg, #111827, #312e81);
+        }
+
+        .card {
+            max-width: 900px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 20px;
+            background: #ffffff18;
+        }
+
+        input, button {
+            padding: 12px;
+            margin: 6px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        button {
+            cursor: pointer;
+            background: #63e6be;
+            font-weight: bold;
+        }
+
+        .doctor {
+            display: inline-block;
+            width: 220px;
+            margin: 10px;
+            padding: 20px;
+            border-radius: 15px;
+            background: #111827;
+        }
+    </style>
+</head>
+
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+    function App() {
+        const [doctors, setDoctors] = React.useState([]);
+        const [message, setMessage] = React.useState("");
+
+        async function loadDoctors() {
+            const response = await fetch("/api/doctors");
+            const data = await response.json();
+            setDoctors(data);
+        }
+
+        React.useEffect(() => {
+            loadDoctors();
+        }, []);
+
+        return (
+            <div className="card">
+                <h1>Hospital Appointment System</h1>
+
+                <p>
+                    Book appointments with qualified doctors.
+                </p>
+
+                <button onClick={loadDoctors}>
+                    Load Doctors
+                </button>
+
+                <p>{message}</p>
+
+                <div>
+                    {doctors.map(doctor => (
+                        <div className="doctor" key={doctor.id}>
+                            <h2>{doctor.name}</h2>
+                            <p>{doctor.specialization}</p>
+                            <p>
+                                Consultation Fee:
+                                ₹{doctor.consultationFee}
+                            </p>
+
+                            <button
+                                onClick={() =>
+                                    setMessage(
+                                        "Login required to book appointment"
+                                    )
+                                }>
+                                Book Appointment
+                            </button>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        );
+    }
+
+    ReactDOM
+        .createRoot(document.getElementById("root"))
+        .render(<App />);
+</script>
+</body>
+</html>
