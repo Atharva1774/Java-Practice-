@@ -1,0 +1,16 @@
+com\example\library\AuthController.class
+com\example\library\AuthController$Register.class
+com\example\library\AuthController$Login.class
+com\example\library\JwtAuthenticationFilter.class
+com\example\library\Book.class
+com\example\library\SecurityConfig.class
+com\example\library\User.class
+com\example\library\Role.class
+com\example\library\LibraryManagementApplication.class
+com\example\library\UserRepository.class
+com\example\library\JwtService.class
+com\example\library\BookController.class
+com\example\library\Borrowing.class
+com\example\library\BorrowingController.class
+com\example\library\BookRepository.class
+com\example\library\BorrowingRepository.class

@@ -1,0 +1,3 @@
+package com.example.library;
+import jakarta.persistence.*;import java.time.*;
+@Entity public class Borrowing { @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id; @ManyToOne(optional=false) private User user; @ManyToOne(optional=false) private Book book; private LocalDate borrowedAt=LocalDate.now(); private LocalDate returnedAt; public Long getId(){return id;} public User getUser(){return user;} public void setUser(User v){user=v;} public Book getBook(){return book;} public void setBook(Book v){book=v;} public LocalDate getBorrowedAt(){return borrowedAt;} public LocalDate getReturnedAt(){return returnedAt;} public void setReturnedAt(LocalDate v){returnedAt=v;} }

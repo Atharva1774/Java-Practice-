@@ -1,0 +1,1 @@
+package com.example.library; import java.util.*; import org.springframework.data.jpa.repository.JpaRepository; public interface BorrowingRepository extends JpaRepository<Borrowing,Long>{boolean existsByUserIdAndBookIdAndReturnedAtIsNull(Long userId,Long bookId);List<Borrowing> findByUserId(Long userId);}
